@@ -1,26 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { NAV_ITEMS } from '@/constants/navigation';
 
-export interface NavItem {
-  href: string;
-  label: string;
-  bnLabel: string;
-}
-
-export const NAV_ITEMS: NavItem[] = [
-  { href: '/rag-day', label: 'Rag Day', bnLabel: 'র‍্যাগ ডে' },
-  { href: '/after-party', label: 'After Party', bnLabel: 'আফটার পার্টি' },
-  { href: '/students', label: 'Students', bnLabel: 'শিক্ষার্থী' },
-  { href: '/sections', label: 'Sections', bnLabel: 'শাখাসমূহ' },
-  { href: '/teachers', label: 'Teachers', bnLabel: 'শিক্ষকমণ্ডলী' },
-  { href: '/stories', label: 'Stories', bnLabel: 'গল্প ও স্মৃতি' },
-  { href: '/in-memoriam', label: 'In Memoriam', bnLabel: 'চিরস্মরণীয়' },
-];
-
-export default function Navbar() {
+function NavbarContent() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -154,5 +139,13 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={null}>
+      <NavbarContent />
+    </Suspense>
   );
 }

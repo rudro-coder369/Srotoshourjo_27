@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import Navbar, { NAV_ITEMS } from './Navbar';
+import Navbar from './Navbar';
+import { NAV_ITEMS } from '@/constants/navigation';
 
 interface PageShellProps {
   chapterNumber: string;
